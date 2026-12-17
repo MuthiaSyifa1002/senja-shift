@@ -1,11 +1,11 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Eye, EyeOff, LogIn, RotateCcw } from "lucide-react";
+import { LogIn, RotateCcw } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { Logo } from "@/components/shiftku/AppShell";
 import { DemoQuickButtons } from "@/components/shiftku/DemoSwitcher";
-import { Card, MorphButton, TextField, itemVariants, listVariants } from "@/components/shiftku/ui";
+import { Card, MorphButton, ShowPasswordButton, TextField, itemVariants, listVariants } from "@/components/shiftku/ui";
 import { useStore } from "@/lib/shiftku/store";
 import { toast } from "@/lib/shiftku/toast";
 
@@ -28,20 +28,6 @@ export const Route = createFileRoute("/login")({
   }),
   component: LoginPage,
 });
-
-export function ShowPasswordButton({ shown, onToggle }: { shown: boolean; onToggle: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-pressed={shown}
-      className="flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-primary focus-visible:outline-2 focus-visible:outline-ring"
-    >
-      {shown ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
-      {shown ? "Sembunyikan" : "Tampilkan"}
-    </button>
-  );
-}
 
 function LoginPage() {
   const { hydrated, me, actions } = useStore();

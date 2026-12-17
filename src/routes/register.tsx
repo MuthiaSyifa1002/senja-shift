@@ -5,12 +5,10 @@ import { useEffect, useState } from "react";
 
 import { Logo } from "@/components/shiftku/AppShell";
 import { DemoQuickButtons } from "@/components/shiftku/DemoSwitcher";
-import { Card, MorphButton, Segmented, TextField, itemVariants, listVariants, spring } from "@/components/shiftku/ui";
+import { Card, MorphButton, Segmented, ShowPasswordButton, TextField, itemVariants, listVariants, spring } from "@/components/shiftku/ui";
 import { passwordRules } from "@/lib/shiftku/logic";
 import { useStore, type FieldErrors, type RegisterField } from "@/lib/shiftku/store";
 import { cn } from "@/lib/utils";
-
-import { ShowPasswordButton } from "./login";
 
 export const Route = createFileRoute("/register")({
   head: () => ({

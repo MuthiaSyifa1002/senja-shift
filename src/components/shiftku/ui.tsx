@@ -5,7 +5,7 @@ import {
   useReducedMotion,
   type HTMLMotionProps,
 } from "motion/react";
-import { Check, LoaderCircle, X, type LucideIcon } from "lucide-react";
+import { Check, Eye, EyeOff, LoaderCircle, X, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -856,3 +856,18 @@ export function PageHeader({
     </div>
   );
 }
+
+export function ShowPasswordButton({ shown, onToggle }: { shown: boolean; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-pressed={shown}
+      className="flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-primary focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      {shown ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
+      {shown ? "Sembunyikan" : "Tampilkan"}
+    </button>
+  );
+}
+
